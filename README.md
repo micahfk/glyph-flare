@@ -1,12 +1,30 @@
 # Glyph Glow
 
-**Give each person their own Glyph light on the Nothing Phone (2).**
+**A free app that gives each person their own light on the back of your Nothing Phone (2).** Mom is a heartbeat
+around the ring. Jess is a sweep across the top arc. When your phone is face down on the table, you know who it is
+before you pick it up, whichever app they used: texts, calls, WhatsApp, Instagram, Discord, Signal, Telegram,
+email or anything else that shows the sender's name.
 
-Glyph Glow lights up the back of your Phone (2) in a pattern you choose for each person, whichever
-app they use to reach you: texts, calls, WhatsApp, Instagram, Discord, Signal, Telegram, email and more.
-You can tell who's messaging you from across the room, without turning the phone over.
+![Four phones side by side, each playing a different person's light](docs/lights.gif)
 
-![Editing a person's light and playing it back](docs/zone-editor-preview.png)
+You design each light by tapping the parts of the phone you want to glow. The ring alone is six separate pieces,
+and every piece can have its own style. It's free and open source, has no ads or account, and has no internet
+permission, so your people and notifications never leave the phone.
+
+| Your people | Tap a light, pick a style | Chain steps together | Person + keyword |
+|---|---|---|---|
+| ![List of people, each with their own light](docs/home.png) | ![Editor with the top arc selected and Sweep chosen](docs/editor.png) | ![A two-step light, camera first and then the strip](docs/sequence.png) | ![A rule that glows only when Jess says urgent](docs/keyword.png) |
+
+*Screens and lights are drawn by the app's own code, with made-up sample people. They aren't photos of a phone.*
+
+**[Install it](#install)** · [How to use it](#using-it) · [Build it yourself](#build-from-source)
+
+## Why you might want it
+
+- **Screen down, still in the loop.** Leave the phone face down and only look when it's someone who matters.
+- **One person, one light.** The same light whether they text, call or message you in another app.
+- **Only the urgent ones.** Give "Jess + urgent" its own light, so an emergency looks different from a meme.
+- **Quiet when you want it.** Set quiet hours, and choose who still gets through.
 
 ## Features
 
@@ -34,10 +52,6 @@ You can tell who's messaging you from across the room, without turning the phone
 - **Private.** Everything stays on the phone. The app has no internet permission, opts out of Android
   cloud backup and phone-to-phone transfer, and never writes names to the system log.
   (This also means your lights don't move to a new phone automatically.)
-
-| Picking zones and playing them | Selecting several zones at once |
-|---|---|
-| ![Zones](docs/glyph-layout-preview.png) | ![Multi-select](docs/multi-select-preview.png) |
 
 ## Requirements
 
@@ -156,8 +170,12 @@ src/main/java/app/glow/   App code
 src/main/res/             Layouts, drawables, widget
 build.sh                  Builds and signs build/GlyphGlow.apk
 fetch-sdk.sh              Downloads Nothing's Glyph SDK into libs/
-docs/                     Screenshots for this README
+docs/                     Images for this README and the social preview
 ```
+
+## At a glance
+
+![Glyph Glow on a phone: your people, the light editor, a person + keyword rule and quiet hours](docs/phone-strip.png)
 
 ## Not affiliated with Nothing
 
