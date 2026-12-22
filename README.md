@@ -1,4 +1,4 @@
-# Glyph Glow
+# Glyph Flare
 
 **A free app that gives each person their own light on the back of your Nothing Phone (2).** Mom is a heartbeat
 around the ring. Jess is a sweep across the top arc. When your phone is face down on the table, you know who it is
@@ -48,7 +48,7 @@ permission, so your people and notifications never leave the phone.
 - **Keep glowing until I check.** Repeats every 15 seconds until you open or clear the notification (up to 10 minutes).
 - **Everyone else.** An optional light for people who aren't on your list.
 - **Respects Do Not Disturb.** Stays dark in DND, except for people you've allowed through.
-- **Home screen widget.** Turn Glyph Glow on or off, pause it for an hour, or preview someone's light.
+- **Home screen widget.** Turn Glyph Flare on or off, pause it for an hour, or preview someone's light.
 - **Private.** Everything stays on the phone. The app has no internet permission, opts out of Android
   cloud backup and phone-to-phone transfer, and never writes names to the system log.
   (This also means your lights don't move to a new phone automatically.)
@@ -61,17 +61,17 @@ permission, so your people and notifications never leave the phone.
 
 ## Install
 
-1. Download `GlyphGlow.apk` from the [Releases](../../releases) page (or build it yourself, below) and open it
+1. Download `GlyphFlare.apk` from the [Releases](../../releases) page (or build it yourself, below) and open it
    on the phone. Allow "Install unknown apps" for your browser or Files app when asked.
-2. Open **Glyph Glow** and tap **Allow notification access**, then switch Glyph Glow on.
-   - If the switch is greyed out (Android blocks this for sideloaded apps): tap **App info** in Glyph Glow,
+2. Open **Glyph Flare** and tap **Allow notification access**, then switch Glyph Flare on.
+   - If the switch is greyed out (Android blocks this for sideloaded apps): tap **App info** in Glyph Flare,
      tap the **⋮** menu at the top right, choose **Allow restricted settings**, then try again.
-3. Allow notifications when asked. Glyph Glow keeps a silent "Glyph Glow is ready" notification so Nothing OS
+3. Allow notifications when asked. Glyph Flare keeps a silent "Glyph Flare is ready" notification so Nothing OS
    lets it drive the lights.
 4. Recommended: **App info → Battery → Unrestricted**, so Nothing OS doesn't put it to sleep.
 
 Tip: if Nothing's built-in Glyph notifications also flash for the same apps, turn those off in
-**Settings → Glyph Interface** so only Glyph Glow's lights show.
+**Settings → Glyph Interface** so only Glyph Flare's lights show.
 
 ## Using it
 
@@ -87,18 +87,18 @@ Tip: if Nothing's built-in Glyph notifications also flash for the same apps, tur
   Matching order: someone + keyword, then someone, then keyword.
 - **Quiet hours**: switch on and tap the times to change them. "Glow during quiet hours" on a person or
   keyword lets it through.
-- **Widget**: long-press the home screen → Widgets → Glyph Glow.
+- **Widget**: long-press the home screen → Widgets → Glyph Flare.
 
 ### If the lights don't respond
 
-Glyph Glow shows a card on its home screen when the Glyph service refuses it. On Nothing OS 4 that
+Glyph Flare shows a card on its home screen when the Glyph service refuses it. On Nothing OS 4 that
 shouldn't happen. On older versions you can turn on Glyph developer mode for 48 hours from a computer:
 
 ```sh
 adb shell settings put global nt_glyph_interface_debug_enable 1
 ```
 
-The **Recent activity** log on the home screen shows what Glyph Glow matched and played, which helps
+The **Recent activity** log on the home screen shows what Glyph Flare matched and played, which helps
 when a light doesn't fire.
 
 ## Build from source
@@ -143,7 +143,7 @@ export KEYSTORE_PASS='choose-a-strong-password'
 ./build.sh
 ```
 
-The signed app is written to `build/GlyphGlow.apk`. Install it with `adb install -r build/GlyphGlow.apk`
+The signed app is written to `build/GlyphFlare.apk`. Install it with `adb install -r build/GlyphFlare.apk`
 or copy it to the phone.
 
 On the first build, `build.sh` creates a signing key in `glow.keystore` with the password you gave.
@@ -168,20 +168,20 @@ and `KEY_ALIAS`; see `keystore.env.example`. Keystores are listed in `.gitignore
 src/main/AndroidManifest.xml
 src/main/java/app/glow/   App code
 src/main/res/             Layouts, drawables, widget
-build.sh                  Builds and signs build/GlyphGlow.apk
+build.sh                  Builds and signs build/GlyphFlare.apk
 fetch-sdk.sh              Downloads Nothing's Glyph SDK into libs/
 docs/                     Images for this README and the social preview
 ```
 
 ## At a glance
 
-![Glyph Glow on a phone: your people, the light editor, a person + keyword rule and quiet hours](docs/phone-strip.png)
+![Glyph Flare on a phone: your people, the light editor, a person + keyword rule and quiet hours](docs/phone-strip.png)
 
 ## Not affiliated with Nothing
 
-Glyph Glow is an independent project. Nothing, Phone (2) and Glyph are trademarks of Nothing Technology Limited.
+Glyph Flare is an independent project. Nothing, Phone (2) and Glyph are trademarks of Nothing Technology Limited.
 The Glyph Developer Kit is Nothing's. This repository's source doesn't include it: `fetch-sdk.sh` downloads it
-from Nothing's repository. The prebuilt `GlyphGlow.apk` on the Releases page does contain the kit's classes,
+from Nothing's repository. The prebuilt `GlyphFlare.apk` on the Releases page does contain the kit's classes,
 as any app built with it must. Nothing hasn't published a license for the kit.
 
 ## License

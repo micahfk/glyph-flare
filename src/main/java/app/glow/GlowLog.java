@@ -9,7 +9,7 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * A short, on-device log of what Glow did, shown on the main screen so problems can be traced.
+ * A short, on-device log of what Glyph Flare did, shown on the main screen so problems can be traced.
  * Kept only in the app's private storage, never in the system log, since it holds names.
  */
 public final class GlowLog {

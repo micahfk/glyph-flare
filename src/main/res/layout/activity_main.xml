@@ -11,7 +11,7 @@
             android:orientation="horizontal" android:gravity="center_vertical"
             android:layout_marginTop="12dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Glyph Glow" android:textColor="@color/text" android:textSize="32sp"
+                android:text="Glyph Flare" android:textColor="@color/text" android:textSize="32sp"
                 android:fontFamily="monospace" />
             <ImageView android:layout_width="10dp" android:layout_height="10dp"
                 android:layout_marginStart="6dp" android:layout_marginTop="10dp"
@@ -25,7 +25,7 @@
             <LinearLayout android:layout_width="0dp" android:layout_weight="1"
                 android:layout_height="wrap_content" android:orientation="vertical">
                 <TextView android:id="@+id/masterTitle" style="@style/Title"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Glyph Glow is on" />
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Glyph Flare is on" />
                 <TextView android:id="@+id/masterSub" style="@style/Sub"
                     android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" />
             </LinearLayout>
@@ -39,7 +39,7 @@
                 android:text="One step to go" />
             <TextView style="@style/Sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Glyph Glow needs to see who your notifications are from. Nothing leaves your phone." />
+                android:text="Glyph Flare needs to see who your notifications are from. Nothing leaves your phone." />
             <TextView android:id="@+id/setupBtn" style="@style/PrimaryButton" android:layout_marginTop="14dp"
                 android:text="Allow notification access" />
             <TextView style="@style/Sub" android:layout_width="wrap_content" android:layout_height="wrap_content"

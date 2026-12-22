@@ -15,9 +15,9 @@ public final class GlowApp extends Application {
         instance = this;
         store = new Store(this);
         engine = new GlyphEngine(this);
-        NotificationChannel ch = new NotificationChannel(STATUS_CHANNEL, "Glyph Glow running",
+        NotificationChannel ch = new NotificationChannel(STATUS_CHANNEL, "Glyph Flare running",
                 NotificationManager.IMPORTANCE_MIN);
-        ch.setDescription("A quiet notice that keeps Glyph Glow ready to light up.");
+        ch.setDescription("A quiet notice that keeps Glyph Flare ready to light up.");
         ch.setShowBadge(false);
         getSystemService(NotificationManager.class).createNotificationChannel(ch);
     }

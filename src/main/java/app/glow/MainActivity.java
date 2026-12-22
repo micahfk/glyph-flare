@@ -203,10 +203,10 @@ public final class MainActivity extends Activity implements GlyphEngine.Listener
         TextView title = findViewById(R.id.masterTitle);
         TextView sub = findViewById(R.id.masterSub);
         if (!store.enabled()) {
-            title.setText("Glyph Glow is off");
+            title.setText("Glyph Flare is off");
             sub.setText("Your Glyphs stay dark");
         } else if (store.isPaused()) {
-            title.setText("Glyph Glow is paused");
+            title.setText("Glyph Flare is paused");
             sub.setText("Back on at " + android.text.format.DateFormat.getTimeFormat(this)
                     .format(new java.util.Date(store.pausedUntil())));
         } else if (store.inQuietHours()) {
@@ -214,7 +214,7 @@ public final class MainActivity extends Activity implements GlyphEngine.Listener
             sub.setText("Lights back on at " + Store.formatMinutes(this, store.quietEnd()));
         } else {
             int n = store.list(false).size(), k = store.list(true).size();
-            title.setText("Glyph Glow is on");
+            title.setText("Glyph Flare is on");
             String what = n == 0 && k == 0 ? "Add someone to get started"
                     : "Watching for " + n + (n == 1 ? " person" : " people")
                     + (k == 0 ? "" : " and " + k + (k == 1 ? " keyword" : " keywords"));
@@ -230,7 +230,7 @@ public final class MainActivity extends Activity implements GlyphEngine.Listener
         if (s == GlyphEngine.State.FAILED) {
             card.setVisibility(View.VISIBLE);
             title.setText("The lights aren't answering");
-            body.setText("Glyph Glow couldn't get permission from the Glyph service (" + engine.error()
+            body.setText("Glyph Flare couldn't get permission from the Glyph service (" + engine.error()
                     + "). On Nothing OS 4 (Android 16) this should just work. On older versions, plug into a computer "
                     + "and run this once to turn on Glyph developer mode for 48 hours:");
             findViewById(R.id.glyphCmd).setVisibility(View.VISIBLE);

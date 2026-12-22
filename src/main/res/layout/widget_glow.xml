@@ -13,7 +13,7 @@
             <ImageView android:id="@+id/w_dot" android:layout_width="8dp" android:layout_height="8dp"
                 android:src="@drawable/dot_on" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginStart="6dp" android:text="Glyph Glow" android:textColor="#FFFFFF"
+                android:layout_marginStart="6dp" android:text="Glyph Flare" android:textColor="#FFFFFF"
                 android:textSize="16sp" android:fontFamily="monospace" />
         </LinearLayout>
         <TextView android:id="@+id/w_status" android:layout_width="wrap_content" android:layout_height="wrap_content"

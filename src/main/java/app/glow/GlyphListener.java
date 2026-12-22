@@ -43,7 +43,7 @@ public final class GlyphListener extends NotificationListenerService {
         }
 
         @Override public void run() {
-            if (!GlowApp.get().store().active()) { end("Glyph Glow was turned off or paused"); return; }
+            if (!GlowApp.get().store().active()) { end("Glyph Flare was turned off or paused"); return; }
             if (System.currentTimeMillis() - started > REPEAT_FOR_MS) { end("10 minutes passed"); return; }
             if (!stillWaiting(personId)) { end("you checked it"); return; }
             count++;
@@ -179,7 +179,7 @@ public final class GlyphListener extends NotificationListenerService {
     @Override public void onListenerDisconnected() {
         for (Repeat r : repeating.values()) r.cancel();
         repeating.clear();
-        GlowLog.log(this, "Stopped listening (Android disconnected Glyph Glow)");
+        GlowLog.log(this, "Stopped listening (Android disconnected Glyph Flare)");
     }
 
     private String appName(String pkg) {

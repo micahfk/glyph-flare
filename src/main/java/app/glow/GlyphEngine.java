@@ -107,8 +107,8 @@ public final class GlyphEngine {
                     boolean ok;
                     try { ok = m.register(target); } catch (Throwable t) { ok = false; }
                     if (!ok) {
-                        setState(State.FAILED, "The Glyph service didn't accept Glyph Glow.");
-                        log("connected, but the Glyph service refused Glyph Glow (register=false)");
+                        setState(State.FAILED, "The Glyph service didn't accept Glyph Flare.");
+                        log("connected, but the Glyph service refused Glyph Flare (register=false)");
                         return;
                     }
                     if (!openSession("connected")) return;
@@ -157,7 +157,7 @@ public final class GlyphEngine {
     }
 
     /**
-     * Call when Glyph Glow comes to the screen. Nothing's service ties drawing rights to the app in
+     * Call when Glyph Flare comes to the screen. Nothing's service ties drawing rights to the app in
      * front, so a session opened earlier in the background may not count; open it again now.
      */
     public void onForeground() {

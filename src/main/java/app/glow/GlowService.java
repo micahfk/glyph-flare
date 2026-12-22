@@ -9,7 +9,7 @@ import android.content.pm.ServiceInfo;
 import android.os.IBinder;
 import android.util.Log;
 
-/** Keeps Glow in the foreground so the Glyph service lets it drive the lights. */
+/** Keeps Glyph Flare in the foreground so the Glyph service lets it drive the lights. */
 public final class GlowService extends Service {
     private static boolean running;
 
@@ -32,7 +32,7 @@ public final class GlowService extends Service {
                 new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         Notification n = new Notification.Builder(this, GlowApp.STATUS_CHANNEL)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("Glyph Glow is ready")
+                .setContentTitle("Glyph Flare is ready")
                 .setContentText("Lights up when your people reach out")
                 .setContentIntent(open)
                 .setOngoing(true)

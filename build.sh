@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds build/GlyphGlow.apk with plain SDK tools (aapt, javac, dx, zipalign, apksigner). No Gradle.
+# Builds build/GlyphFlare.apk with plain SDK tools (aapt, javac, dx, zipalign, apksigner). No Gradle.
 #
 # Needs:
 #   ANDROID_JAR    platforms/android-36/android.jar (used by javac)
@@ -30,8 +30,8 @@ zipalign -f -p 4 build/unsigned.apk build/aligned.apk
 if [ ! -f "$KEYSTORE" ]; then
   echo "Creating a new signing key in $KEYSTORE"
   keytool -genkeypair -keystore "$KEYSTORE" -storepass "$KEYSTORE_PASS" -keypass "$KEYSTORE_PASS" \
-    -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Glyph Glow" >/dev/null 2>&1
+    -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Glyph Flare" >/dev/null 2>&1
 fi
 KS_PASS="$KEYSTORE_PASS" apksigner sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" \
-  --ks-pass env:KS_PASS --key-pass env:KS_PASS --out build/GlyphGlow.apk build/aligned.apk
-apksigner verify build/GlyphGlow.apk && echo "Built build/GlyphGlow.apk"
+  --ks-pass env:KS_PASS --key-pass env:KS_PASS --out build/GlyphFlare.apk build/aligned.apk
+apksigner verify build/GlyphFlare.apk && echo "Built build/GlyphFlare.apk"
