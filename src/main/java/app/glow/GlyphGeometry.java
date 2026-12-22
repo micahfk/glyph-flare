@@ -15,7 +15,15 @@ public final class GlyphGeometry {
     public static final float BAR_LEFT_X = 0.068f, BAR_RIGHT_X = 0.932f;
 
     /** Camera surround pill: left, top, right, bottom, corner radius. */
-    public static final float[] CAMERA = {0.05f, 0.05f, 0.33f, 0.52f, 0.14f};
+    public static final float[] CAMERA = {0.086f, 0.087f, 0.300f, 0.503f, 0.107f};
+    /**
+     * The surround's two lights aren't equal halves. A1 runs from low on the left side, over the top, to the
+     * right side. A2 starts lower on the right side and curls under to the bottom left. That leaves a break
+     * on the right, level with the space between the lenses, and a longer one at the lower left.
+     * Ends are pulled in slightly because the lines are drawn with round caps.
+     */
+    public static final float A1_LEFT_END = 0.319f, A1_ARC_SWEEP = 171f;
+    public static final float A2_RIGHT_START = 0.312f, A2_ARC_SWEEP = 116f;
     public static final float[][] LENSES = {{0.19f, 0.19f, 0.07f}, {0.19f, 0.39f, 0.07f}};
 
     /** A shape: kind ARC (cx, cy, r, start, sweep), LINE (x1, y1, x2, y2), DOT (x, y) or PILL_TOP / PILL_BOTTOM. */
@@ -74,9 +82,11 @@ public final class GlyphGeometry {
     public static int hit(float x, float y) {
         if (x < 0.42f && y < 0.6f) {
             float[] c = CAMERA;
-            // The lenses (inside the outline) = both lights; the outline itself = its top or bottom half.
-            if (x > c[0] + 0.07f && x < c[2] - 0.07f && y > c[1] + 0.07f && y < c[3] - 0.07f) return Glyphs.ZONE_CAMERA;
-            return y < (c[1] + c[3]) / 2f ? Glyphs.ZONE_CAM_TOP : Glyphs.ZONE_CAM_BOTTOM;
+            // The lenses (inside the outline) = both lights; the outline itself = its top or bottom light.
+            if (x > c[0] + 0.04f && x < c[2] - 0.04f && y > c[1] + 0.05f && y < c[3] - 0.05f) return Glyphs.ZONE_CAMERA;
+            // Split in the middle of each break; the left one sits lower than the right one.
+            float split = x < (c[0] + c[2]) / 2f ? 0.41f : 0.245f;
+            return y < split ? Glyphs.ZONE_CAM_TOP : Glyphs.ZONE_CAM_BOTTOM;
         }
         if (x > 0.55f && y < 0.45f) return Glyphs.ZONE_SLASH;
         if (Math.abs(x - 0.5f) < 0.13f && y > 1.66f && y < 2.0f) return Glyphs.ZONE_STRIP;

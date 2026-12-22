@@ -33,7 +33,7 @@ permission, so your people and notifications never leave the phone.
   (e.g. `Mom, Mama 💕, jess.k`). Optionally limit a person to specific apps.
 - **Their name anywhere.** Optionally glow when their name appears in a notification's text too,
   such as a group chat message or "Missed call from Mom".
-- **Zone-by-zone styles.** Tap any light on the phone drawing (each camera half, the slash, each of the six
+- **Zone-by-zone styles.** Tap any light on the phone drawing (each of the two camera lights, the slash, each of the six
   ring pieces, the strip, the dot) and give it its own style: Heartbeat, Breathe, Double tap, Flash, Glow, Fade,
   Orbit (ring), Rise (strip), Ping-pong (camera) or Sparkle. All zones play together. Select several zones
   at once to style them in one go.

@@ -75,19 +75,15 @@ public final class GlyphPreviewView extends View {
                     p.lineTo(v[0], v[1] + 0.001f);
                     break;
                 case GlyphGeometry.PILL_TOP: {
-                    float mid = (c[1] + c[3]) / 2f - 0.012f;
-                    p.moveTo(c[0], mid);
+                    p.moveTo(c[0], GlyphGeometry.A1_LEFT_END);
                     p.lineTo(c[0], c[1] + r);
-                    p.arcTo(new RectF(c[0], c[1], c[2], c[1] + 2 * r), 180, 180);
-                    p.lineTo(c[2], mid);
+                    p.arcTo(new RectF(c[0], c[1], c[2], c[1] + 2 * r), 180, GlyphGeometry.A1_ARC_SWEEP);
                     break;
                 }
                 case GlyphGeometry.PILL_BOTTOM: {
-                    float mid = (c[1] + c[3]) / 2f + 0.012f;
-                    p.moveTo(c[2], mid);
+                    p.moveTo(c[2], GlyphGeometry.A2_RIGHT_START);
                     p.lineTo(c[2], c[3] - r);
-                    p.arcTo(new RectF(c[0], c[3] - 2 * r, c[2], c[3]), 0, 180);
-                    p.lineTo(c[0], mid);
+                    p.arcTo(new RectF(c[0], c[3] - 2 * r, c[2], c[3]), 0, GlyphGeometry.A2_ARC_SWEEP);
                     break;
                 }
             }
