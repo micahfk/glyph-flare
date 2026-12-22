@@ -184,6 +184,10 @@ The Glyph Developer Kit is Nothing's. This repository's source doesn't include i
 from Nothing's repository. The prebuilt `GlyphFlare.apk` on the Releases page does contain the kit's classes,
 as any app built with it must. Nothing hasn't published a license for the kit.
 
+## Credits
+
+Made by [Micah](https://github.com/micahfk) and [Claude](https://github.com/claude), Anthropic's AI assistant.
+
 ## License
 
 [MIT](LICENSE)
