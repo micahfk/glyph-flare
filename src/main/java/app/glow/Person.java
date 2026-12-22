@@ -160,7 +160,7 @@ public final class Person {
         if (o.has("kind")) {
             p.kind = o.optInt("kind", PERSON);
         } else if (o.optBoolean("keyword", false)) {
-            // Saved by 2.0, when keyword rules kept their words in aliases.
+            // Older saves kept a keyword rule's words in aliases.
             p.kind = KEYWORD;
             p.words.addAll(p.aliases);
             p.aliases.clear();
