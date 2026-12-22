@@ -78,7 +78,7 @@ public final class MainActivity extends Activity implements GlyphEngine.Listener
         super.onResume();
         engine.addListener(this);
         if (store.enabled()) GlowService.start(this);
-        engine.connect();
+        engine.onForeground();
         refresh();
     }
 
@@ -88,7 +88,7 @@ public final class MainActivity extends Activity implements GlyphEngine.Listener
     }
 
     @Override public void onStateChanged(GlyphEngine.State s) {
-        runOnUiThread(new Runnable() { @Override public void run() { refreshGlyphCard(); } });
+        runOnUiThread(new Runnable() { @Override public void run() { refreshGlyphCard(); refreshLog(); } });
     }
 
     private boolean hasAccess() {
@@ -142,7 +142,9 @@ public final class MainActivity extends Activity implements GlyphEngine.Listener
                 @Override public void onClick(View v) {
                     Playable prog = p.show();
                     mini.play(prog);
+                    GlowLog.log(MainActivity.this, "Preview: " + p.label());
                     engine.play(prog);
+                    refreshLog();
                 }
             });
             container.addView(row);

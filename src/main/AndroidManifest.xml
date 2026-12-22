@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="app.glow"
-    android:versionCode="14"
+    android:versionCode="15"
     android:versionName="1.0">
 
     <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="36" />
@@ -15,6 +15,8 @@
 
     <!-- To list your apps in the per-person app picker. -->
     <queries>
+        <!-- Nothing's Glyph service, so binding to it can't be blocked by package visibility. -->
+        <package android:name="com.nothing.thirdparty" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />

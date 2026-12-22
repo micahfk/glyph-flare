@@ -117,6 +117,7 @@ public final class EditActivity extends Activity {
                 Sequence s = person.show();
                 if (s.isEmpty()) { toast("Tap an area and give it a style first"); return; }
                 preview.play(s);
+                GlowLog.log(EditActivity.this, "Preview: " + (person.name.isEmpty() ? "new item" : person.label()));
                 GlowApp.get().engine().play(s);
             }
         });
