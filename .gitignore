@@ -1,0 +1,19 @@
+# Build output
+build/
+*.apk
+*.dex
+
+# Signing keys: never commit these
+*.keystore
+*.jks
+keystore.env
+.env
+
+# Nothing's SDK is downloaded by fetch-sdk.sh, not committed
+libs/
+
+# Editors / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store

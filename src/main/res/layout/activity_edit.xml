@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg" android:fitsSystemWindows="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="18dp">
+            <TextView android:id="@+id/back" android:layout_width="44dp" android:layout_height="44dp"
+                android:gravity="center" android:text="←" android:textColor="@color/text" android:textSize="24sp" />
+            <TextView android:id="@+id/heading" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="6dp" android:text="New person" android:textColor="@color/text"
+                android:textSize="24sp" android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/kindRow" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="8dp" />
+        <TextView android:id="@+id/kindHelp" style="@style/Sub" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="13sp" android:layout_marginStart="4dp"
+            android:layout_marginBottom="16dp" />
+
+        <TextView android:id="@+id/pick" style="@style/OutlineButton" android:text="Choose from contacts"
+            android:layout_marginBottom="14dp" />
+
+        <EditText android:id="@+id/name" style="@style/Field" android:hint="Name"
+            android:inputType="textPersonName|textCapWords" />
+        <EditText android:id="@+id/aliases" style="@style/Field"
+            android:hint="Other names they show up as (Mom, Jess 🌸)" android:inputType="text" />
+        <EditText android:id="@+id/phones" style="@style/Field" android:hint="Phone number (optional)"
+            android:inputType="phone" />
+        <TextView android:id="@+id/aliasHelp" style="@style/Sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="13sp" android:layout_marginStart="4dp"
+            android:text="Separate names with commas. Add a group chat's name to light up for the whole group." />
+        <EditText android:id="@+id/words" style="@style/Field" android:layout_marginTop="14dp"
+            android:hint="Words or phrases (urgent, ASAP, delivered)" android:inputType="text" />
+        <TextView android:id="@+id/wordsHelp" style="@style/Sub" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:textSize="13sp" android:layout_marginStart="4dp"
+            android:text="Separate with commas. Glows when any of them appears in a notification's title or text." />
+
+        <TextView style="@style/Section" android:text="WHEN TO GLOW" />
+        <LinearLayout android:id="@+id/appsRow" style="@style/Card" android:orientation="horizontal"
+            android:gravity="center_vertical" android:background="@drawable/ripple_card">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Apps" />
+                <TextView android:id="@+id/appsValue" style="@style/Sub" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Any app" />
+            </LinearLayout>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="›" android:textColor="@color/sub" android:textSize="24sp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/matchTextCard" style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Their name anywhere" />
+                <TextView style="@style/Sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Also glow when their name shows up in a notification's text, like a group chat or &quot;Missed call from Mom&quot;." />
+            </LinearLayout>
+            <Switch android:id="@+id/matchText" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/lightTitle" style="@style/Section" android:text="THEIR LIGHT" />
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:scrollbars="none" android:layout_marginBottom="12dp">
+            <LinearLayout android:id="@+id/steps" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:orientation="horizontal" />
+        </HorizontalScrollView>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/card" android:padding="16dp">
+            <app.glow.GlyphPreviewView android:id="@+id/preview"
+                android:layout_width="match_parent" android:layout_height="340dp" />
+            <TextView style="@style/Sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:layout_marginTop="10dp" android:textSize="13sp"
+                android:text="Tap lights to select them (tap again to unselect), then pick a style for all of them. The ring's middle and the camera lenses select the whole ring or camera." />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="18dp">
+            <ImageView android:layout_width="10dp" android:layout_height="10dp" android:src="@drawable/dot_red" />
+            <TextView android:id="@+id/zoneTitle" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp" android:textColor="@color/text" android:textSize="20sp"
+                android:fontFamily="monospace" android:text="Ring" />
+            <TextView android:id="@+id/selectAll" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:padding="8dp" android:text="All" android:textColor="@color/red" android:textSize="14sp" />
+            <TextView android:id="@+id/selectNone" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:padding="8dp" android:text="Clear" android:textColor="@color/red" android:textSize="14sp" />
+        </LinearLayout>
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:scrollbars="none" android:layout_marginTop="12dp">
+            <LinearLayout android:id="@+id/styles" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:orientation="horizontal" />
+        </HorizontalScrollView>
+        <TextView android:id="@+id/styleDesc" style="@style/Sub" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginStart="4dp" />
+        <TextView android:id="@+id/allSummary" style="@style/Sub" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="14dp"
+            android:background="@drawable/field" android:textSize="13sp" />
+
+        <TextView android:id="@+id/suggest" style="@style/OutlineButton" android:layout_marginTop="14dp"
+            android:text="Suggest a style no one else has" />
+
+        <TextView android:id="@+id/lengthTitle" style="@style/Section" android:text="HOW LONG" />
+        <LinearLayout android:id="@+id/lengths" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="horizontal" />
+
+        <LinearLayout style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginTop="18dp">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Keep glowing until I check" />
+                <TextView style="@style/Sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Repeats every 15 seconds until you open or clear it (up to 10 min)." />
+            </LinearLayout>
+            <Switch android:id="@+id/untilSeen" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Glow during quiet hours" />
+                <TextView style="@style/Sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Let this one through even when quiet hours are on." />
+            </LinearLayout>
+            <Switch android:id="@+id/breakQuiet" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/tryOnPhone" style="@style/OutlineButton" android:text="Try it on my phone"
+            android:layout_marginTop="8dp" />
+        <TextView android:id="@+id/save" style="@style/PrimaryButton" android:text="Save"
+            android:layout_marginTop="12dp" />
+        <TextView android:id="@+id/delete" android:layout_width="match_parent" android:layout_height="52dp"
+            android:gravity="center" android:text="Remove this person" android:textColor="@color/red"
+            android:textSize="15sp" android:layout_marginTop="6dp" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

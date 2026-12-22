@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg" android:fitsSystemWindows="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginTop="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Glyph Glow" android:textColor="@color/text" android:textSize="32sp"
+                android:fontFamily="monospace" />
+            <ImageView android:layout_width="10dp" android:layout_height="10dp"
+                android:layout_marginStart="6dp" android:layout_marginTop="10dp"
+                android:src="@drawable/dot_red" />
+        </LinearLayout>
+        <TextView style="@style/Sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Your people, in light." android:layout_marginBottom="20dp" />
+
+        <!-- Master switch -->
+        <LinearLayout style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:id="@+id/masterTitle" style="@style/Title"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Glyph Glow is on" />
+                <TextView android:id="@+id/masterSub" style="@style/Sub"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" />
+            </LinearLayout>
+            <Switch android:id="@+id/master" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- Setup: notification access -->
+        <LinearLayout android:id="@+id/setupCard" style="@style/Card" android:orientation="vertical"
+            android:visibility="gone">
+            <TextView style="@style/Title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="One step to go" />
+            <TextView style="@style/Sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Glyph Glow needs to see who your notifications are from. Nothing leaves your phone." />
+            <TextView android:id="@+id/setupBtn" style="@style/PrimaryButton" android:layout_marginTop="14dp"
+                android:text="Allow notification access" />
+            <TextView style="@style/Sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:textSize="13sp"
+                android:text="Switch greyed out? Tap App info below, then the ⋮ menu, then Allow restricted settings, and try again." />
+            <TextView android:id="@+id/appInfoBtn" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:paddingTop="10dp" android:paddingBottom="4dp" android:text="App info"
+                android:textColor="@color/red" android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Glyph problem -->
+        <LinearLayout android:id="@+id/glyphCard" style="@style/Card" android:orientation="vertical"
+            android:visibility="gone">
+            <TextView android:id="@+id/glyphTitle" style="@style/Title" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="The lights aren't answering" />
+            <TextView android:id="@+id/glyphBody" style="@style/Sub" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+            <TextView android:id="@+id/glyphCmd" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:background="@drawable/field" android:padding="12dp"
+                android:fontFamily="monospace" android:textSize="12sp" android:textColor="@color/text"
+                android:textIsSelectable="true"
+                android:text="adb shell settings put global nt_glyph_interface_debug_enable 1" />
+            <TextView android:id="@+id/glyphRetry" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:paddingTop="12dp" android:text="Try again" android:textColor="@color/red" android:textSize="15sp" />
+        </LinearLayout>
+
+        <TextView style="@style/Section" android:text="YOUR LIGHTS" />
+        <LinearLayout android:id="@+id/peopleList" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" />
+        <TextView android:id="@+id/empty" style="@style/Sub" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:background="@drawable/card" android:padding="22dp"
+            android:layout_marginBottom="12dp" android:gravity="center"
+            android:text="Nothing yet. Add the people you never want to miss, or words like &quot;urgent&quot;, and give each their own light." />
+        <TextView android:id="@+id/add" style="@style/PrimaryButton" android:text="+  Add" />
+
+
+        <TextView style="@style/Section" android:text="EVERYONE ELSE" />
+        <LinearLayout android:id="@+id/everyoneRow" style="@style/Card" android:orientation="horizontal"
+            android:gravity="center_vertical" android:background="@drawable/ripple_card">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Messages from anyone else" />
+                <TextView android:id="@+id/everyoneValue" style="@style/Sub" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="›" android:textColor="@color/sub" android:textSize="24sp" />
+        </LinearLayout>
+        <LinearLayout style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:id="@+id/quietRow" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Quiet hours" />
+                <TextView android:id="@+id/quietValue" style="@style/Sub" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            <Switch android:id="@+id/quiet" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Stay dark in Do Not Disturb" />
+                <TextView style="@style/Sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="People allowed through DND still light up." />
+            </LinearLayout>
+            <Switch android:id="@+id/dnd" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView style="@style/Section" android:text="RECENT ACTIVITY" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <TextView android:id="@+id/logClear" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:padding="8dp" android:text="Clear"
+                android:textColor="@color/red" android:textSize="14sp" />
+        </LinearLayout>
+        <TextView android:id="@+id/log" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/card" android:padding="16dp" android:fontFamily="monospace"
+            android:textSize="12sp" android:textColor="@color/sub" android:lineSpacingExtra="4dp"
+            android:textIsSelectable="true" android:text="Nothing yet." />
+
+        <TextView style="@style/Sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:textSize="13sp" android:gravity="center"
+            android:text="Works with texts, calls, WhatsApp, Instagram, Discord and any app that shows the sender's name." />
+    </LinearLayout>
+</ScrollView>
